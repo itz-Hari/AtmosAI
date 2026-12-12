@@ -1,1 +1,27 @@
-*{box-sizing:border-box}html{min-width:320px}body{margin:0;font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}button:focus-visible,input:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+/* Global box sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Page settings */
+html {
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Form elements */
+button,
+input {
+  font: inherit;
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 2px;
+}
