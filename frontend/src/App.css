@@ -85,18 +85,22 @@ body {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -1px;
+
   background: linear-gradient(
     90deg,
     #38bdf8,
     #818cf8,
+    #ffffff,
     #c084fc,
     #38bdf8
   );
-  background-size: 300% auto;
+
+  background-size: 300% 100%;
   background-clip: text;
   -webkit-background-clip: text;
-  color: transparent;
-  animation: titleShimmer 5s linear infinite;
+  -webkit-text-fill-color: transparent;
+
+  animation: atmosGlow 3s ease-in-out infinite;
 }
 
 .animated-title small {
@@ -104,12 +108,22 @@ body {
   font-weight: 500;
 }
 
-@keyframes titleShimmer {
-  to {
-    background-position: 300% center;
+@keyframes atmosGlow {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 3px #38bdf8);
+  }
+
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 12px #a855f7);
+  }
+
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 3px #38bdf8);
   }
 }
-
 /* =========================================
    STATUS AND ERROR MESSAGES
 ========================================= */
