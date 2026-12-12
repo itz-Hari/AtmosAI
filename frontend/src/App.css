@@ -78,6 +78,37 @@ body {
   opacity: 0.65;
   cursor: wait;
 }
+/* =========================================
+   for animated title
+========================================= */
+.animated-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(
+    90deg,
+    #38bdf8,
+    #818cf8,
+    #c084fc,
+    #38bdf8
+  );
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: titleShimmer 5s linear infinite;
+}
+
+.animated-title small {
+  font-size: 0.55em;
+  font-weight: 500;
+}
+
+@keyframes titleShimmer {
+  to {
+    background-position: 300% center;
+  }
+}
 
 /* =========================================
    STATUS AND ERROR MESSAGES
