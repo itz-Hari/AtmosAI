@@ -1,32 +1,79 @@
-# Weather App AI — React + Express + Gemini
+# AtmosAI 🌦️ — AI-Powered Weather Assistant
 
-An upgraded copy of your Weather App. It keeps the storm background, blue heading, centered city search and dark weather card, and adds a 5-day forecast plus a floating Gemini-powered AI assistant.
+AtmosAI is an AI-powered weather application built with React, Node.js and Express. It provides real-time weather information, a 5-day forecast and an AI assistant powered by Groq.
 
-## Requirements
-- Node.js 20.19+ or 22.12+
-- OpenWeatherMap API key (for live weather)
-- Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
+## 🚀 Features
 
-Gemini's free tier is subject to Google's model, region and usage limits. A ChatGPT subscription is not required. Do not enable billing unless you intentionally choose to.
+- Search weather by city.
+- Real-time weather information using OpenWeatherMap.
+- 5-day weather forecast.
+- AI-powered weather assistant using Groq.
+- AI assistant with animated arrival effect and sound.
+- Responsive user interface.
+- Secure backend API integration.
 
-## 1. Configure and run the backend
-Open a terminal in `backend`:
+## 🛠️ Tech Stack
+
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- CSS
+
+**Backend**
+- Node.js
+- Express.js
+- REST API
+
+**APIs & Services**
+- OpenWeatherMap API
+- Groq API
+- Render (Backend Hosting)
+- Vercel (Frontend Hosting)
+
+## 📁 Project Structure
+
+```text
+AtmosAI/
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
+│
+└── README.md
+```
+
+## 💻 Run Locally
+
+### 1. Clone the repository
 
 ```bash
+git clone https://github.com/itz-Hari/AtmosAI.git
+cd AtmosAI
+```
+
+### 2. Configure the backend
+
+```bash
+cd backend
 npm install
 ```
 
-Copy `.env.example` to `.env` inside `backend`, then add your own keys:
+Create a `.env` file inside the backend folder:
 
 ```env
 WEATHER_API_KEY=your_openweathermap_api_key
-GEMINI_API_KEY=your_gemini_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-20b
 PORT=5000
 FRONTEND_URL=http://localhost:5173
 ```
-
-Keep `.env` private. Never paste API keys into React code, GitHub, screenshots or chat messages.
 
 Start the backend:
 
@@ -34,47 +81,79 @@ Start the backend:
 npm run dev
 ```
 
-## 2. Configure and run the frontend
-Open a second terminal in `frontend`:
+### 3. Configure the frontend
+
+Open another terminal:
 
 ```bash
+cd frontend
 npm install
+```
+
+Create a `.env` file inside the frontend folder:
+
+```env
+VITE_API_BASE_URL=http://localhost:5000
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173/weather-app/`).
+Open the local URL provided by Vite.
 
-## Included
-- Original storm background and overall layout retained
-- City search, current weather, feels-like temperature, humidity and wind
-- 5-day forecast using OpenWeatherMap's 5-day/3-hour forecast endpoint
-- Main search updates shared React state; AI receives the latest searched city and forecast
-- Floating assistant appears after 4 seconds, drops from above the viewport, bounces and remains fixed bottom-right
-- Original synthesized falling swoosh/chime sound (not copied from another app) and sound toggle
-- Gemini assistant can answer greetings/general chat as well as weather questions
-- Weather answers use supplied weather API data; the assistant is instructed not to invent live weather
+## ☁️ Deployment
 
-## Sound
-The sound is generated with Web Audio. Modern browsers may block audio autoplay before the visitor interacts with the page. The drop animation still plays; after interacting with the page, use the speaker control in the chat panel to manage sound.
+### Backend — Render
 
-## Deploy
-### Backend on Render
-Create a Web Service with `backend` as the Root Directory:
-- Build command: `npm install`
-- Start command: `npm start`
-- Environment variables: `WEATHER_API_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `FRONTEND_URL`
-- Set `FRONTEND_URL` to the exact deployed frontend origin (for a GitHub Pages project site, usually `https://YOURNAME.github.io`).
+1. Create a Web Service on Render.
+2. Connect the AtmosAI GitHub repository.
+3. Set Root Directory to `backend`.
+4. Set Build Command to `npm install`.
+5. Set Start Command to `npm start`.
+6. Add these environment variables:
 
-### Frontend on GitHub Pages
-The Vite config is set to `base: "/weather-app/"` for your existing `weather-app` repository.
-Set `VITE_API_BASE_URL` to your Render backend URL before building. In Windows PowerShell, from `frontend`:
-
-```powershell
-$env:VITE_API_BASE_URL="https://YOUR-RENDER-SERVICE.onrender.com"
-npm run build
+```env
+WEATHER_API_KEY=your_openweathermap_api_key
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-20b
+FRONTEND_URL=your_vercel_frontend_url
 ```
 
-Deploy `frontend/dist` with your existing GitHub Pages workflow. If your repository name differs, update `base` in `frontend/vite.config.js`.
+Render automatically provides the `PORT` environment variable.
 
-## Security
-Never put API keys in React code, `VITE_` variables, GitHub Pages, or a committed file. Keep real keys only in `backend/.env` locally and backend environment variables in production. The ZIP intentionally does not include any real `.env` file or API keys.
+### Frontend — Vercel
+
+1. Import the AtmosAI GitHub repository into Vercel.
+2. Set Root Directory to `frontend`.
+3. Framework Preset: Vite.
+4. Build Command: `npm run build`.
+5. Output Directory: `dist`.
+6. Add the environment variable:
+
+```env
+VITE_API_BASE_URL=https://your-render-backend.onrender.com
+```
+
+Deploy the application.
+
+After deployment, update `FRONTEND_URL` in Render with your exact Vercel frontend URL.
+
+## 🔐 Security
+
+- Never expose API keys in frontend code.
+- Keep backend secrets inside environment variables.
+- Never commit `.env` files to GitHub.
+- Use environment variables for production configuration.
+
+## 👨‍💻 Developer
+
+**Hariharan**
+
+GitHub: https://github.com/itz-Hari
+
+---
+
+Built with ❤️ using React, Node.js, Express and Groq AI.
