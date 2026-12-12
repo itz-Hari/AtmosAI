@@ -1,0 +1,44 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background-image:linear-gradient(rgba(7,13,27,.16),rgba(7,13,27,.22)),url("/weather-app/weather-bg.png");background-size:cover;background-position:center;background-attachment:fixed}
+.app{min-height:100vh;text-align:center;padding:100px 20px 70px}
+.app h1{font-size:45px;margin-bottom:35px;color:#38bdf8}
+.search-Box{display:flex;justify-content:center;align-items:center;gap:15px}
+.search-Box input{width:360px;max-width:100%;padding:17px 19px;border:0;border-radius:11px;outline:none;font-size:18px;color:#111827}
+.search-Box button{padding:17px 27px;border:0;border-radius:11px;background:#2563eb;color:white;font-size:18px;cursor:pointer}
+.search-Box button:hover{background:#1d4ed8}.search-Box button:disabled{opacity:.65;cursor:wait}
+.status-message{margin:22px auto 0;color:#fff;text-shadow:0 2px 8px #000}.error-message{color:#fecaca}
+.weather-card{width:min(100%,412px);margin:50px auto 25px;padding:30px 25px;background:#1e293b;border-radius:22px;box-shadow:0 10px 30px #0005;color:#e2e8f0}
+.weather-card h2{font-size:28px;margin-bottom:8px;color:#38bdf8}.current-weather-icon{width:76px;height:76px;object-fit:contain;margin:-4px auto -10px}
+.current-temperature{font-size:27px;font-weight:600;margin:5px 0 8px}.weather-description{text-transform:capitalize;font-size:18px}
+.weather-details{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 16px;margin-top:22px;color:#cbd5e1;font-size:13px}
+.weather-details span{display:inline-flex;align-items:center;gap:5px}
+.forecast-section{width:min(100%,780px);margin:25px auto;padding:22px;border-radius:18px;background:rgba(15,23,42,.88);color:#e2e8f0;box-shadow:0 10px 30px #0003}
+.forecast-section h2{color:#38bdf8;display:flex;justify-content:center;align-items:center;gap:9px;font-size:21px;margin-bottom:16px}
+.forecast-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.forecast-day{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 5px;border-radius:12px;background:rgba(51,65,85,.72)}
+.forecast-day img{width:48px;height:48px}.forecast-description{text-transform:capitalize;font-size:12px;color:#cbd5e1;min-height:28px;display:flex;align-items:center}
+.low-temp{color:#94a3b8;font-weight:400}
+.ai-launcher{position:fixed;z-index:1001;right:28px;bottom:26px;width:64px;height:64px;border:2px solid #ffffffa6;border-radius:50%;color:#fff;background:linear-gradient(145deg,#38bdf8,#2563eb);display:grid;place-items:center;box-shadow:0 10px 35px #0006,0 0 0 7px #38bdf822;cursor:pointer;animation:assistant-drop 1.15s cubic-bezier(.18,.88,.32,1.25) both,launcher-pulse 2.8s 1.2s infinite}
+.ai-launcher:hover{filter:brightness(1.12)}.ai-launcher.is-open{animation:none;background:#1e293b}.launcher-sparkle{position:absolute;right:7px;top:5px;color:#fff}
+@keyframes assistant-drop{0%{transform:translate3d(0,-120vh,0) rotate(-18deg);opacity:0}65%{transform:translate3d(0,12px,0) rotate(7deg);opacity:1}82%{transform:translate3d(0,-7px,0) rotate(-3deg)}100%{transform:translate3d(0,0,0) rotate(0);opacity:1}}
+@keyframes launcher-pulse{0%,100%{box-shadow:0 10px 35px #0006,0 0 0 7px #38bdf822}50%{box-shadow:0 10px 35px #0006,0 0 0 12px #38bdf811}}
+.ai-panel{position:fixed;z-index:1000;right:28px;bottom:104px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 135px));display:flex;flex-direction:column;overflow:hidden;text-align:left;color:#e2e8f0;background:#101827;border:1px solid #94a3b847;border-radius:19px;box-shadow:0 22px 65px #0007;animation:panel-in .22s ease-out}
+@keyframes panel-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.ai-header{min-height:72px;display:flex;align-items:center;gap:10px;padding:13px 15px;background:#172338;border-bottom:1px solid #334155}
+.ai-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#2563eb;color:white}
+.ai-title{flex:1;display:flex;flex-direction:column;gap:3px}.ai-title strong{font-size:15px}.ai-title span{font-size:11px;color:#a7f3d0}
+.ai-title i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:4px}
+.icon-button{border:0;padding:7px;background:transparent;color:#cbd5e1;cursor:pointer;border-radius:8px;display:grid;place-items:center}
+.icon-button:hover{background:#334155}.ai-context{display:flex;align-items:center;gap:7px;padding:9px 14px;font-size:11px;color:#bae6fd;background:#1e40af2e;border-bottom:1px solid #334155a6}
+.ai-messages{flex:1;overflow-y:auto;padding:15px 12px;display:flex;flex-direction:column;gap:11px;background:radial-gradient(ellipse at top right,#2563eb17,transparent 55%)}
+.message-row{display:flex;width:100%}.message-row.user{justify-content:flex-end}
+.message-bubble{max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px;border-radius:14px 14px 14px 4px;background:#263449;color:#e2e8f0;font-size:13px;line-height:1.5}
+.message-row.user .message-bubble{background:#2563eb;color:white;border-radius:14px 14px 4px 14px}
+.message-bubble.typing{display:flex;align-items:center;gap:7px;color:#bfdbfe}
+.ai-input-form{display:flex;gap:8px;padding:12px;border-top:1px solid #334155;background:#172338}
+.ai-input-form input{flex:1;min-width:0;padding:12px 13px;border:1px solid #475569;border-radius:22px;outline:none;color:#f8fafc;background:#263449;font-size:13px}
+.ai-input-form input::placeholder{color:#94a3b8}.ai-input-form input:focus{border-color:#38bdf8}
+.ai-input-form button{width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#2563eb;color:white;cursor:pointer}
+.ai-input-form button:disabled{opacity:.45;cursor:not-allowed}.ai-footnote{padding:0 12px 9px;text-align:center;background:#172338;color:#94a3b8;font-size:9px}
+@media(max-width:600px){.app{padding:72px 16px 40px}.app h1{font-size:38px;margin-bottom:28px}.search-Box{flex-direction:column;gap:12px}.search-Box input,.search-Box button{width:min(100%,360px)}.weather-card{margin-top:32px}.forecast-section{padding:14px 8px}.forecast-grid{gap:5px}.forecast-day{padding:10px 2px}.forecast-description{font-size:10px}.ai-launcher{right:17px;bottom:18px;width:58px;height:58px}.ai-panel{right:12px;bottom:88px;width:calc(100vw - 24px);height:min(590px,calc(100dvh - 110px))}}
+@media(prefers-reduced-motion:reduce){.ai-launcher,.ai-panel{animation:none}}
