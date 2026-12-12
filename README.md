@@ -68,8 +68,8 @@ npm install
 Create a `.env` file inside the backend folder:
 
 ```env
-WEATHER_API_KEY=your_openweathermap_api_key
-GROQ_API_KEY=your_groq_api_key
+WEATHER_API_KEY=
+GROQ_API_KEY=
 GROQ_MODEL=openai/gpt-oss-20b
 PORT=5000
 FRONTEND_URL=http://localhost:5173
@@ -116,8 +116,8 @@ Open the local URL provided by Vite.
 6. Add these environment variables:
 
 ```env
-WEATHER_API_KEY=your_openweathermap_api_key
-GROQ_API_KEY=your_groq_api_key
+WEATHER_API_KEY=
+GROQ_API_KEY=
 GROQ_MODEL=openai/gpt-oss-20b
 FRONTEND_URL=your_vercel_frontend_url
 ```
@@ -134,7 +134,7 @@ Render automatically provides the `PORT` environment variable.
 6. Add the environment variable:
 
 ```env
-VITE_API_BASE_URL=https://your-render-backend.onrender.com
+VITE_API_BASE_URL=https://
 ```
 
 Deploy the application.
