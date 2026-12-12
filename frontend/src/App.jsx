@@ -46,9 +46,9 @@ export default function App() {
   or rephrase your request.
 </p>
     <h1 className="animated-title">
-  <span>AtmosAI</span>
+  <span className="brand-name">AtmosAI</span>
   <small> — Weather & AI Assistant</small>
-    </h1>
+</h1>
     <SearchBar city={city} setCity={setCity} searchWeather={searchWeather} loading={loading}/>
     {loading && <p className="status-message">Checking the weather...</p>}
     {error && <p className="status-message error-message" role="alert">{error}</p>}
